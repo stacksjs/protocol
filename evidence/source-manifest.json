@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "https://github.com/stacksjs/stacks",
-  "sourceRevision": "8eb71a05fd00604a0ad24b37eac13192abfad40e",
-  "sourceTree": "4c6091669ed12e88ac4e70680578faa2e3e1a16c",
-  "sourceDigest": "sha256:da6422bdf49e4597e131feec792e764efce0633c1ccbf77c176fb6abfa339615",
+  "sourceRevision": "bdbf79ac7868b3064d3f5926885112c94cb177ec",
+  "sourceTree": "b14a2521d0606c27dd29a47b4708bc4c4c103d8b",
+  "sourceDigest": "sha256:dd400394660a5d871b2ff295bbd4d668f42c1289273bc7ea5132d707eb703509",
   "generatedAt": "derived-from-immutable-git-objects",
   "classification": {
     "status": "reference-implementation",
@@ -572,32 +572,32 @@
     }
   ],
   "inventory": {
-    "totalFiles": 4687,
-    "totalBytes": 59446595,
+    "totalFiles": 4646,
+    "totalBytes": 59203009,
     "categories": {
       "assets-and-data": {
         "files": 1020,
-        "bytes": 40515406
+        "bytes": 40515315
       },
       "configuration": {
-        "files": 275,
-        "bytes": 816041
+        "files": 259,
+        "bytes": 686036
       },
       "documentation": {
-        "files": 494,
-        "bytes": 4440119
+        "files": 487,
+        "bytes": 4415486
       },
       "generated": {
         "files": 22,
         "bytes": 165560
       },
       "source": {
-        "files": 2199,
-        "bytes": 10089084
+        "files": 2189,
+        "bytes": 10016675
       },
       "tests": {
-        "files": 677,
-        "bytes": 3420385
+        "files": 669,
+        "bytes": 3403937
       }
     },
     "extensions": {
@@ -612,9 +612,9 @@
       ".iml": 1,
       ".jpg": 8,
       ".js": 2,
-      ".json": 222,
+      ".json": 208,
       ".lock": 2,
-      ".md": 469,
+      ".md": 462,
       ".mdc": 11,
       ".mjs": 15,
       ".pbxproj": 1,
@@ -630,7 +630,7 @@
       ".svgz": 1,
       ".swift": 3,
       ".toml": 7,
-      ".ts": 2966,
+      ".ts": 2947,
       ".ttf": 2,
       ".txt": 6,
       ".webp": 4,
@@ -640,7 +640,7 @@
       ".xcscheme": 1,
       ".xml": 10,
       ".yaml": 2,
-      ".yml": 29,
+      ".yml": 28,
       ".zip": 1,
       ".zsh": 1,
       "[none]": 51
