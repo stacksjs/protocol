@@ -3,3 +3,8 @@ node_modules/
 
 # Generated conformance evidence is retained by CI, not committed.
 /reports/
+
+# CI checkouts of the repositories under review. Dot-prefixed so `bun test`
+# does not descend into their suites.
+/.stacks/
+/.craft-contract/

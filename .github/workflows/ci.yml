@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  STACKS_ROOT: ${{ github.workspace }}/.stacks
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+
+    services:
+      redis:
+        image: redis:8
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout protocol
+        uses: actions/checkout@v6
+
+      # Full history and tags: `manifest:check` resolves a pinned source
+      # revision and `release:check` peels a release tag, neither of which a
+      # shallow clone can see. The checkout is dot-prefixed so `bun test` does
+      # not descend into the Stacks suite.
+      - name: Checkout the Stacks implementation under review
+        uses: actions/checkout@v6
+        with:
+          repository: stacksjs/stacks
+          path: .stacks
+          fetch-depth: 0
+
+      - name: Setup Pantry
+        uses: pantry-pm/pantry/packages/action@8826c8e3a511995aa0e70a6f0c8b4289f751fa96 # v0.10.50
+        with:
+          version: '0.10.50'
+          install: 'false'
+
+      - name: Install protocol dependencies
+        id: install
+        run: bun install --frozen-lockfile
+
+      # The adapter imports Stacks source directly, so the checkout under
+      # review needs its own dependency graph resolved.
+      - name: Install Stacks dependencies
+        working-directory: .stacks
+        run: bun install --frozen-lockfile
+
+      - name: Test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun test
+
+      # One step per check, rather than one `run:` block running all seven: a
+      # failing check names itself in the run summary instead of being found by
+      # grepping a log, and `!cancelled()` keeps the later checks running once
+      # an earlier one is red.
+      - name: check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run check
+
+      - name: manifest:check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run manifest:check
+
+      - name: release:check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run release:check
+
+      - name: drivers:check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run drivers:check
+
+      - name: desktop:check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run desktop:check
+
+      - name: pantry:check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run pantry:check
+
+      - name: craft:check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bun run craft:check
+
+      - name: Run the adapter
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        env:
+          PROTOCOL_REPORT_DIR: reports
+        run: |
+          bun run drivers:test
+          bun run conformance
+          cat reports/driver-matrix.md >> "$GITHUB_STEP_SUMMARY"
+          cat reports/stacks-conformance.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain attributable conformance report
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: stacks-protocol-conformance-${{ github.sha }}
+          path: reports/
+          if-no-files-found: error
