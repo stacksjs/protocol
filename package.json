@@ -1,0 +1,50 @@
+{
+  "name": "@stacksjs/protocol",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Stacks protocol suite, conformance adapter, and release evidence tooling",
+  "author": "Chris Breuer <chris@stacksjs.org>",
+  "license": "MIT",
+  "homepage": "https://github.com/stacksjs/protocol#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stacksjs/protocol.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stacksjs/protocol/issues"
+  },
+  "scripts": {
+    "protocol": "bun src/cli.ts",
+    "sync": "bun src/cli.ts sync",
+    "check": "bun src/cli.ts check",
+    "conformance": "bun src/cli.ts conformance",
+    "manifest": "bun src/cli.ts manifest",
+    "manifest:check": "bun src/cli.ts manifest:check",
+    "release": "bun src/cli.ts release",
+    "release:check": "bun src/cli.ts release:check",
+    "drivers": "bun src/cli.ts drivers",
+    "drivers:check": "bun src/cli.ts drivers:check",
+    "drivers:test": "bun src/cli.ts drivers:test",
+    "desktop": "bun src/cli.ts desktop",
+    "desktop:check": "bun src/cli.ts desktop:check",
+    "pantry": "bun src/cli.ts pantry",
+    "pantry:check": "bun src/cli.ts pantry:check",
+    "craft": "bun src/cli.ts craft",
+    "craft:check": "bun src/cli.ts craft:check",
+    "lint": "bunx --bun pickier .",
+    "lint:fix": "bunx --bun pickier . --fix",
+    "test": "bun test",
+    "typecheck": "bunx --bun tsc --noEmit"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "better-dx": "^0.2.17"
+  },
+  "system": {
+    "bun": "^1.3.0"
+  }
+}

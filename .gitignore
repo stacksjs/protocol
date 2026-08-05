@@ -1,0 +1,5 @@
+node_modules/
+*.log
+
+# Generated conformance evidence is retained by CI, not committed.
+/reports/
