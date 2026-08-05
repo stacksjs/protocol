@@ -8,9 +8,13 @@ export const suiteRoot: string = resolve(protocolRoot, 'suite/1.0-draft')
 export const lockPath: string = resolve(protocolRoot, 'suite.lock.json')
 export const evidenceRoot: string = resolve(protocolRoot, 'evidence')
 
-/** Where generated, uncommitted reports land. */
+/**
+ * Where generated, uncommitted reports land. A relative `PROTOCOL_REPORT_DIR`
+ * resolves against this repository, not the working directory — the conformance
+ * adapter chdirs into the Stacks checkout to run.
+ */
 export function reportRoot(): string {
-  return resolve(process.env.PROTOCOL_REPORT_DIR || resolve(protocolRoot, 'reports'))
+  return resolve(protocolRoot, process.env.PROTOCOL_REPORT_DIR || 'reports')
 }
 
 /** The value following `name` in argv, or undefined when absent. */
